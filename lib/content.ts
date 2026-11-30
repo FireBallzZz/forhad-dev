@@ -104,7 +104,7 @@ export const projects: Project[] = [
     kind: "research",
     year: "2025 – 2026",
     stack: ["PyTorch", "YOLOv8", "OpenCV", "React", "LLM API"],
-    links: [],
+    links: [{ label: "Code", href: "https://github.com/FireBallzZz/Attention-analysis-v2" }],
     featured: true,
     accent: "#38bdf8",
     study: {
