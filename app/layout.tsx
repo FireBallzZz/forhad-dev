@@ -5,6 +5,7 @@ import "./globals.css";
 import Providers from "@/components/Providers";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Cursor from "@/components/motion/Cursor";
 import { profile, socials } from "@/lib/content";
 import { siteUrl } from "@/lib/site";
 
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Header />
           <main id="main">{children}</main>
           <Footer />
+          <Cursor />
         </Providers>
         <Analytics />
       </body>

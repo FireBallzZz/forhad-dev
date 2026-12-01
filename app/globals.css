@@ -137,3 +137,131 @@ html.lenis body {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------------------------------------------------------------------- */
+/* Custom cursor                                                           */
+/* ---------------------------------------------------------------------- */
+
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+.cursor-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 999px;
+  background: var(--text);
+}
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 240ms var(--ease-out), height 240ms var(--ease-out), margin 240ms var(--ease-out),
+    background-color 240ms var(--ease-out), border-color 240ms var(--ease-out);
+}
+.cursor-ring.is-hover {
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  border-color: var(--accent);
+}
+.cursor-ring.is-label {
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.cursor-ring.is-down {
+  transform-origin: center;
+  scale: 0.85;
+}
+.cursor-label {
+  font: 500 12px var(--font-geist), system-ui, sans-serif;
+  color: var(--on-accent);
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+.cursor-ring.is-label .cursor-label {
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Marquee                                                                 */
+/* ---------------------------------------------------------------------- */
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-speed, 40s) linear infinite;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+.marquee-pause:hover .marquee {
+  animation-play-state: paused;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Visual layer: gradient mesh, glass, grain                              */
+/* ---------------------------------------------------------------------- */
+
+.mesh {
+  background:
+    radial-gradient(40% 50% at 15% 20%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 70%),
+    radial-gradient(35% 45% at 85% 30%, rgb(167 139 250 / 0.16), transparent 70%),
+    radial-gradient(45% 50% at 50% 95%, rgb(52 211 153 / 0.10), transparent 70%);
+}
+.glass {
+  background: color-mix(in oklab, var(--surface) 72%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* Gradient text for the hero name, accent → violet. */
+.text-gradient {
+  background: linear-gradient(100deg, var(--text) 10%, var(--accent) 55%, #a78bfa 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Architecture connectors draw themselves in. */
+@keyframes draw {
+  from {
+    stroke-dashoffset: 120;
+  }
+}

@@ -5,23 +5,31 @@ machine learning and full-stack products.
 
 ## Highlights
 
-- **Live attention field (hero).** A canvas heatmap that tracks a "gaze" point
-  from your cursor and scores attention against a board — a small, interactive
-  echo of my thesis, which fuses four computer-vision models to measure
-  classroom attention. Pure Canvas 2D, no dependencies, pauses off-screen.
-- **Case studies, not screenshots.** Every project has a statically generated
-  page at `/work/[slug]` covering the problem, approach, architecture,
-  challenges, outcome and what I'd do next, with its own link-preview image.
-- **Architecture diagrams** rendered from data, with animated data flow.
-- **⌘K command palette** with fuzzy search over sections, case studies and
-  actions (copy email, switch theme, open profiles).
-- Dark and light themes, smooth scrolling (Lenis), reduced-motion support,
-  keyboard navigation and a skip link.
+- **WebGL hero.** A 3D neural network (three.js) with data pulses flowing from
+  input to output; it tilts toward the cursor, drifts with scroll, follows the
+  theme, and stops rendering when off-screen.
+- **Live, interactive demos** inside the work:
+  - *Thesis* — an attention heatmap that tracks a gaze point and scores focus,
+    echoing the four-model attention framework.
+  - *Voice Bridge* — send a message and trace it through client → WebSocket
+    gateway → API → PostgreSQL and back (a visual simulation).
+  - *CognitivEdge* — drag sliders and watch a SHAP-style breakdown update
+    (an illustrative linear model, unit-tested).
+- **Cinematic motion.** Pinned horizontal project showcase, letter-by-letter
+  name reveal, decoding text, magnetic buttons, a custom cursor with context
+  labels, curtain page transitions, scroll-filled timeline.
+- **Bento about grid** with a live Dhaka clock and a scrolling stack marquee.
+- **Generative cover art** for every project — deterministic SVG per slug.
+- **Case studies, not screenshots** at `/work/[slug]`: problem, approach,
+  architecture (animated data flow), challenges, outcome, next steps, plus
+  per-page link-preview images.
+- **⌘K command palette** with fuzzy search; dark and light themes; smooth
+  scrolling; reduced-motion and keyboard support throughout.
 
 ## Stack
 
 Next.js 16 (App Router, static generation) · React 19 · TypeScript (strict) ·
-Tailwind CSS v4 · Framer Motion · Lenis · next-themes · Vitest · Vercel Analytics
+Tailwind CSS v4 · three.js · Framer Motion · Lenis · next-themes · Vitest · Vercel Analytics
 
 ## Project structure
 

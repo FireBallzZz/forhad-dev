@@ -6,6 +6,9 @@ import { projects } from "@/lib/content";
 import { getProject, KIND_LABEL, liveLinks, neighbours } from "@/lib/projects";
 import Architecture from "@/components/Architecture";
 import Reveal from "@/components/Reveal";
+import CoverArt from "@/components/CoverArt";
+import ProjectDemo from "@/components/demos/ProjectDemo";
+import { hasDemo } from "@/lib/demos";
 
 export const dynamicParams = false;
 
@@ -90,7 +93,16 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </Reveal>
       </header>
 
+      <Reveal delay={0.15} className="mt-8 overflow-hidden rounded-3xl border border-line">
+        <CoverArt project={p} className="block aspect-[21/9] w-full" />
+      </Reveal>
+
       <div className="mt-16">
+        {hasDemo(p.slug) && (
+          <Block label="Try it">
+            <ProjectDemo slug={p.slug} accent={p.accent} />
+          </Block>
+        )}
         <Block label="The problem">
           <p className="text-[17px] leading-[29px] text-text">{s.problem}</p>
         </Block>
